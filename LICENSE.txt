@@ -1,0 +1,10 @@
+This repository is UNLICENSED.
+
+A publication license has NOT been chosen yet — that decision belongs to the
+repo owner and is deliberately deferred. Until the owner adds an explicit
+license and states it here, assume no rights are granted to use, copy, modify,
+merge, publish, distribute, sublicense, or sell copies of this work.
+
+If you found this repo because a fix link pointed you here: check back later or
+ask the owner — they may publish it under an open license once the fix is
+verified in the wild.
