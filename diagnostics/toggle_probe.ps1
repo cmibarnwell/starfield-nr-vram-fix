@@ -39,6 +39,10 @@ $csvPath = Join-Path $OutDir "probe-$stamp.csv"
 
 # ---- file tailer state (offset per file; handles truncation/rotation) ----
 $tailState = @{}
+# initialize offsets at EOF: capture only events DURING the probe, not history
+foreach ($p in @($freezeLog, $reshadeLog, $crashLog)) {
+  if (Test-Path $p) { try { $tailState[$p] = (Get-Item $p).Length } catch {} }
+}
 function Read-NewLines([string]$path) {
   if (-not $path -or -not (Test-Path $path)) { return @() }
   try {
@@ -120,7 +124,8 @@ try {
     Start-Sleep -Seconds $IntervalSec
     Poll-Logs
 
-    # auto-mark each NGX create as a toggle
+    # auto-mark each NGX create as a toggle (reset-aware: a game restart renumbers from 1)
+    if ($state.ngxCreates -lt $lastNgxCount) { $lastNgxCount = $state.ngxCreates }
     if ($state.ngxCreates -gt $lastNgxCount) {
       for ($i = $lastNgxCount + 1; $i -le $state.ngxCreates; $i++) {
         $markers += @{ t=(Get-Date); label="ngx-create-$i" }
@@ -158,7 +163,7 @@ try {
       nr_reason     = $state.nrReason
       ngx_creates   = $state.ngxCreates
     })
-    if ($rows.Count % 15 -eq 0) { Write-Host "." -NoTarget; }
+    if ($rows.Count % 15 -eq 0) { Write-Host "." -NoNewline }
   }
 } finally {
   $markers += @{ t=(Get-Date); label='probe-end' }
@@ -173,14 +178,14 @@ try {
   $dedRows = $rows | Where-Object { $_.sf_ded_mib -ne '' }
   if ($dedRows.Count -ge 2) {
     $first = [int]$dedRows[0].sf_ded_mib; $last = [int]($dedRows[-1]).sf_ded_mib
-    $max = ($dedRows | Measure-Object -Property { [int]$_.sf_ded_mib } -Maximum).Maximum
+    $max = ($dedRows | ForEach-Object { [int]$_.sf_ded_mib } | Measure-Object -Maximum).Maximum
     Write-Host ("Starfield dedicated VRAM: start {0} MiB -> end {1} MiB (peak {2} MiB); net {3:+;-} MiB" -f $first, $last, $max, ($last-$first))
   } else {
     $gpuRows = $rows | Where-Object { $_.gpu_used_mib -ne '' }
     if ($gpuRows.Count -ge 2) {
       $first=[int]$gpuRows[0].gpu_used_mib; $last=[int]($gpuRows[-1]).gpu_used_mib
       Write-Host ("Whole-GPU memory.used: start {0} MiB -> end {1} MiB (per-process counters unavailable; includes other apps)" -f $first,$last)
-    } else { Write-Host "No VRAM samples captured — was the game running?" }
+    } else { Write-Host "No VRAM samples captured -- was the game running?" }
   }
   Write-Host ""
   Write-Host "--- per-segment deltas between toggle markers (dedicated MiB) ---"

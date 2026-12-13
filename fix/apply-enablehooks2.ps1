@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Set [RenoDX.DLSS5] EnableHooks=2 (NGX-only) in a Starfield ReShade.ini — the
+  Set [RenoDX.DLSS5] EnableHooks=2 (NGX-only) in a Starfield ReShade.ini -- the
   pinned-good hook mode for Starfield. EnableHooks=1 (Streamline) is a documented
   save-load crash class on Starfield and is the config defect found in the
   2026-12-13 baseline.
@@ -34,14 +34,14 @@ $ErrorActionPreference = 'Stop'
 $ini = Join-Path $GameDir 'ReShade.ini'
 $bak = Join-Path $GameDir 'ReShade.ini.bak-starfield-nrleak'
 
-if (-not (Test-Path $ini)) { throw "ReShade.ini not found in $GameDir — is this the Starfield folder with the ReShade route installed?" }
+if (-not (Test-Path $ini)) { throw "ReShade.ini not found in $GameDir -- is this the Starfield folder with the ReShade route installed?" }
 
 # --- safety: game must be closed ---
 $proc = Get-Process -Name 'Starfield' -ErrorAction SilentlyContinue
 if ($proc) { throw "Starfield.exe is running (pid $($proc.Id -join ',')). Close the game before editing ReShade.ini." }
 
 if ($Revert) {
-  if (-not (Test-Path $bak)) { throw "No backup at $bak — nothing to revert." }
+  if (-not (Test-Path $bak)) { throw "No backup at $bak -- nothing to revert." }
   Copy-Item $bak $ini -Force
   Write-Host "[revert] Restored $ini from backup."
   $now = (Select-String -Path $ini -Pattern '^\s*EnableHooks\s*=' | Select-Object -First 1).Line
@@ -94,7 +94,10 @@ if (-not $changed) {
   # instead fail loudly so a human decides (don't guess file structure).
   throw "Found [RenoDX.DLSS5] but no EnableHooks= key inside it. Add 'EnableHooks=2' manually under [RenoDX.DLSS5]."
 }
-Set-Content -Path $ini -Value $new -Encoding UTF8
+# Write back WITHOUT BOM (ReShade's ini parser is not guaranteed BOM-tolerant;
+# content is ASCII so BOM-less UTF8 is byte-safe).
+$text = ($new -join "`r`n") + "`r`n"
+[System.IO.File]::WriteAllText($ini, $text, (New-Object System.Text.UTF8Encoding($false)))
 
 # --- verify ---
 $ver = Get-EnableHooks $ini
