@@ -103,6 +103,16 @@ Manual equivalent: with the game closed, edit `ReShade.ini` in the game folder,
 section `[RenoDX.DLSS5]`, set `EnableHooks=2`. Leave everything else alone
 (NR master toggle, `NeuralUplift`, HDR preset are preference — see trade-offs).
 
+### Beware: the swapper clobbers this on every Install
+
+The 2026-12-13 baseline box proved it: `ReShade.ini`'s last write before
+diagnosis was **15:55:50 — the exact minute of the swapper's restore+reinstall**
+(`history.jsonl` install event 15:55:31), and the hook mode had been
+`EnableHooks=2 (user-set)` as recently as 12-08 (`dlss5-feed.log`). The swapper
+writes its template `[RenoDX.DLSS5]` section on Install, resetting the mode to
+its default (`1`). **After any DLSS-AiO-Swapper "Install" for Starfield, re-run
+`fix\apply-enablehooks2.ps1`** (it is idempotent — no-ops when already `2`).
+
 ### Measurement (prove it on your machine)
 
 ```powershell
