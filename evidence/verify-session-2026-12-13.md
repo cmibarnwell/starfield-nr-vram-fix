@@ -15,7 +15,7 @@ telemetry `ENGAGED` for the entire session, HDR on, 32:9 ultrawide.
 | Dedicated VRAM flat +/-300 MiB over ~10 toggles | **FAIL** — floor ratcheted 6,130 -> 20,315 MiB; menu plateaus climbed 10,044 -> 13,084 -> 14,732 MiB |
 | No over-budget warning / spill | **FAIL** — shared-GPU spill 611 -> 3,794 MiB at 17:58; whole-GPU peaked 23,073 MiB vs 23,370 budget (98.7%) |
 | No fps collapse | **FAIL** — 162-class menu fps collapsed to 22.85 at 17:58 (death spiral), session ended in a restart |
-| AV crash class (renodx-dlss5.addon64 AV, baseline ~3.7 min) | **PASS** — NR ENGAGED ~67 min, zero AV crashes, no WER 1000/1002 events, no crash dump |
+| AV crash class (renodx-dlss5.addon64 AV, baseline ~3.7 min) | **PASS** — NR ENGAGED ~67 min, zero AV crashes, no WER 1000/1002 events, no crash dump. Journal proof: pid 47832 `[exit] up_ms=4026016 process-exit` with clean `detach:begin/end`, `ends=logged`, no first-chance entries (the journal's AV first-chances at +0x6d2c1/+0x6d243 all belong to older pre-fix pids). |
 
 Net: the fix roughly DOUBLED time-to-collapse (~28 min baseline -> ~67 min) and killed
 the AV crash class, but the per-toggle VRAM ratchet itself survives it.
