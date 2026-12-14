@@ -1819,14 +1819,14 @@ inline void ForceReleaseReapedCandidate(const ReapCandidate& candidate) {
     const auto real11 = ngx_serial::Serialized(
         reinterpret_cast<Ngx11ReleaseFn>(
             ngx11_slot_real[candidate.slot].release));
-    real11(candidate.handle);
+    real11(const_cast<NVSDK_NGX_Handle*>(candidate.handle));
     return;
   }
   if (candidate.slot >= 0 && candidate.slot < kMaxNgxSlots) {
     const auto real12 = ngx_serial::Serialized(
         reinterpret_cast<decltype(&NVSDK_NGX_D3D12_ReleaseFeature)>(
             ngx_slot_real[candidate.slot].release));
-    real12(candidate.handle);
+    real12(const_cast<NVSDK_NGX_Handle*>(candidate.handle));
   }
 }
 

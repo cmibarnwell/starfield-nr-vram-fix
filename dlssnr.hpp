@@ -1075,7 +1075,7 @@ inline std::atomic_uint32_t reap_stale_features_seconds{0};
 inline std::atomic<uint64_t> features_reaped{0};
 inline std::atomic<uint64_t> reaped_eval_declines{0};
 inline std::atomic<uint64_t> reaped_release_skips{0};
-inline bool reaper_cap_logged{false};
+inline std::atomic_bool reaper_cap_logged{false};
 
 // Lock-free read for the evaluate hot paths: has this handle been
 // force-released?  Writers publish under runtime_mutex BEFORE the real
