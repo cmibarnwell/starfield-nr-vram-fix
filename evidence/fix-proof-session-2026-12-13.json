@@ -1,0 +1,197 @@
+{
+ "session": "2026-12-13 reaper seat trial (t_14d9e5a4)",
+ "addon": {
+  "file": "renodx-dlss5.addon64 (reaper build)",
+  "bytes": 3294208,
+  "sha256": "f4a3457dab21befca4cd2a91da9dc2f256dde674ffd7ee6f5aa26b71ed421541",
+  "ini_key": "ReapStaleFeaturesSeconds=30",
+  "armed_confirmed_session2": true
+ },
+ "session1": {
+  "pid": 136244,
+  "start": "21:46:16",
+  "end": "22:28:12",
+  "minutes": 42,
+  "toggles": 10,
+  "peak_mib": 17394,
+  "budget_mib": 23370,
+  "peak_pct": 74,
+  "over_budget_warnings": 0,
+  "av_count": 0,
+  "wer_reports": 0,
+  "crash_dumps": 0,
+  "exit": "clean (orderly release, no crash artifacts)",
+  "nr_state": "ENGAGED 489/505 data rows (menu disengages are normal)",
+  "hitches": "one 15-s field hitch 21:59:30-44, self-recovered"
+ },
+ "session2": {
+  "pid": 134720,
+  "start": "22:28:16",
+  "toggles": 0,
+  "telemetry_snapshot_t300s": {
+   "t_s": 300.05,
+   "fps": 163.33,
+   "vram_local_mib": 8138,
+   "vram_budget_mib": 23370,
+   "over_budget_samples": "0/119",
+   "own_mib_live": 2026,
+   "ngx": {
+    "create": 2,
+    "eval": 911,
+    "release": 0,
+    "over_live": 0,
+    "reaped": 0,
+    "reaped_declines": 0,
+    "reaped_skip": 0
+   },
+   "nr_state": "ENGAGED",
+   "features": 1
+  },
+  "note": "render pipeline idle from 22:33:28 (backgrounded or hung); process alive; no artifacts"
+ },
+ "toggle_table": [
+  {
+   "toggle": 1,
+   "time": "21:48:39",
+   "floor_mib": 0,
+   "n": 40,
+   "drift_vs_prev_mib": null
+  },
+  {
+   "toggle": 2,
+   "time": "21:48:53",
+   "floor_mib": 9,
+   "n": 43,
+   "drift_vs_prev_mib": null
+  },
+  {
+   "toggle": 3,
+   "time": "22:03:51",
+   "floor_mib": 9341,
+   "n": 43,
+   "drift_vs_prev_mib": 9332
+  },
+  {
+   "toggle": 4,
+   "time": "22:04:09",
+   "floor_mib": 9216,
+   "n": 43,
+   "drift_vs_prev_mib": -125
+  },
+  {
+   "toggle": 5,
+   "time": "22:04:58",
+   "floor_mib": 9216,
+   "n": 44,
+   "drift_vs_prev_mib": 0
+  },
+  {
+   "toggle": 6,
+   "time": "22:05:12",
+   "floor_mib": 9216,
+   "n": 44,
+   "drift_vs_prev_mib": 0
+  },
+  {
+   "toggle": 7,
+   "time": "22:06:04",
+   "floor_mib": 9216,
+   "n": 44,
+   "drift_vs_prev_mib": 0
+  },
+  {
+   "toggle": 8,
+   "time": "22:15:08",
+   "floor_mib": 12934,
+   "n": 43,
+   "drift_vs_prev_mib": 3718
+  },
+  {
+   "toggle": 9,
+   "time": "22:16:04",
+   "floor_mib": 12950,
+   "n": 37,
+   "drift_vs_prev_mib": 16
+  },
+  {
+   "toggle": 10,
+   "time": "22:16:09",
+   "floor_mib": 12950,
+   "n": 35,
+   "drift_vs_prev_mib": 0
+  }
+ ],
+ "mem5_fix": [
+  {
+   "time": "21:51",
+   "mib": 11977
+  },
+  {
+   "time": "21:56",
+   "mib": 9277
+  },
+  {
+   "time": "22:01",
+   "mib": 10488
+  },
+  {
+   "time": "22:06",
+   "mib": 13289
+  },
+  {
+   "time": "22:11",
+   "mib": 13080
+  },
+  {
+   "time": "22:16",
+   "mib": 13117
+  },
+  {
+   "time": "22:21",
+   "mib": 16394
+  },
+  {
+   "time": "22:26",
+   "mib": 17204
+  }
+ ],
+ "mem5_baseline": [
+  {
+   "time": "16:00",
+   "mib": 7231
+  },
+  {
+   "time": "16:05",
+   "mib": 11498
+  },
+  {
+   "time": "16:10",
+   "mib": 14074
+  },
+  {
+   "time": "16:15",
+   "mib": 15509
+  },
+  {
+   "time": "16:20",
+   "mib": 19265
+  },
+  {
+   "time": "16:25",
+   "mib": 19559
+  },
+  {
+   "time": "16:28",
+   "mib": 22781
+  },
+  {
+   "time": "16:30",
+   "mib": 22633
+  }
+ ],
+ "verdict": {
+  "seat_behavior": "PASS \u2014 no ratchet across 10 toggles; per-toggle floor drift within dance windows <= +16 MiB; zero AV/WER/dumps; NR engaged; no over-budget; no fps collapse",
+  "mechanism_attribution": "PARTIAL \u2014 reaper armed+safe but firing unobserved: session-1 counters lost to ReShade.log rotation at relaunch; session-2 had no toggle traffic (reaped=0 structurally expected). One more dance with live counter read settles it.",
+  "pending": "Admiral eyes-on NR-in-overlay confirmation"
+ }
+}

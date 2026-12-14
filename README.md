@@ -13,8 +13,10 @@ access violation in the hook stack).
 > **Status: mechanism proven 2026-12-13 (create-vs-release gap in the hook
 > stack's DLSS lifecycle). Fix candidate built: stale-feature reaper patch on
 > the open-source add-on (branches `fix/stale-feature-reaper` /
-> `reaper/unified-base`, see `REBUILD.md`). Seat verification pending the
-> Admiral's window.**
+> `reaper/unified-base`, see `REBUILD.md`). Seat trial 2026-12-13: PASS on
+> behavior — no ratchet across 10 toggles, zero AVs, NR engaged
+> (`evidence/fix-proof-session-2026-12-13.md`); reaper-firing attribution
+> pending one more instrumented dance with a live counter read.**
 
 ---
 

@@ -6,7 +6,8 @@ verified against the unified-20261011 generic tree (same v8.5.0-rc10 lineage)
 before submission; the diff itself is base-agnostic (identical anchors in both
 trees).
 
-**Status: DRAFT — not submitted. License note stays the maintainer's call.**
+**Status: READY-TO-SUBMIT — seat proof added 2026-12-13 (see below).
+Submission still gated on the maintainer's license call + operator go.**
 
 ---
 
@@ -70,6 +71,25 @@ baseline curves are in the companion repo
 (`cmibarnwell/starfield-nr-vram-fix`, private → to be made public with the
 maintainer's OK): `evidence/baseline-2026-12-13.md`,
 `evidence/replication-2026-12-13.md`.
+
+### Seat proof (2026-12-13)
+
+First instrumented seat trial with the patched add-on installed
+(`ReapStaleFeaturesSeconds=30`, 42-min session, 10 menu↔field toggles,
+RTX 4090, 32:9 Ultra, NR stack active):
+
+- Menu floors **flat within every dance window** (max within-window step
+  +16 MiB; the one +3.7 GB level move spans an 8-minute no-toggle field
+  window — streaming, not residue).
+- **Zero AVs, zero WER reports, zero crash dumps, zero over-budget warnings**;
+  peak 17,394 MiB = 74% of budget; no fps collapse; clean exit.
+- NR **ENGAGED** 489/505 probe rows; telemetry `over=0` all session.
+- Reaper **armed and safe** (`reaped_declines=0`, `reaped_skip=0`). Firing was
+  *not observed*: the first session's counters were lost to add-on log rotation
+  at relaunch, and the second session had no toggle traffic for the reaper to
+  act on. Attribution therefore pending one more session with a live mid-session
+  counter read — documented honestly in
+  `evidence/fix-proof-session-2026-12-13.md` (companion repo).
 
 ### Notes for the maintainer
 

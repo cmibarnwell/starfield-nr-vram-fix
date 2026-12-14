@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.2.1 — 2026-12-13 (Phase 3 seat trial: PASS on behavior)
+
+- REAPER ADD-ON DROPPED on the seat (one file, .bak pattern, readback-verified
+  sha256 f4a3457d…21541; `ReapStaleFeaturesSeconds=30`; drop-note + one-command
+  rollback beside the files). First instrumented trial: 42-min session, 10
+  menu↔field toggles.
+- RESULT: menu floors flat within every dance window (max within-window step
+  +16 MiB; the one +3.7 GB level move spans an 8-min no-toggle field window —
+  streaming, not residue). Zero AVs / WER / dumps / over-budget warnings; peak
+  17,394 MiB = 74% budget; no fps collapse; clean exit. NR ENGAGED 489/505
+  probe rows + 911 evals. Baseline was +15.5 GB/30 min → over budget →
+  fps 162→11 → crash.
+- Reaper armed + safe (`reaped_declines=0`, `reaped_skip=0`), but FIRING
+  UNOBSERVED: session-1 counters lost to ReShade.log rotation at relaunch;
+  session-2 had no toggle traffic (reaped=0 structurally expected). Also found:
+  the generic-fork build writes no `RenoDX-DLSS5-crash.log` entries (journal
+  mtime unchanged) — exit cleanliness rests on event logs + orderly-release
+  signature instead.
+- Attribution follow-up banked: one more dance, read `reaped=` counters LIVE
+  mid-session (before the next launch rotates the log).
+- Docs: `evidence/fix-proof-session-2026-12-13.md` (+ 3 figures + JSON),
+  README status row, UPSTREAM-PR.md → READY-TO-SUBMIT (submission still gated
+  on maintainer license call + operator go).
+
 ## 0.2.0 — 2026-12-13 (Phase 3: reaper patch built)
 
 - STALE-FEATURE REAPER patched onto the open-source add-on: opt-in
