@@ -1,5 +1,5 @@
 // =====================================================================
-// StarfieldNR-Reaper-Setup.cs  (v1.0.0-rc1)
+// StarfieldNR-Reaper-Setup.cs  (v1.0.0-rc2)
 // One-click GUI installer + rollback for the Starfield DLSS5 NR
 // "stale-feature reaper" VRAM-leak fix.
 //
@@ -36,7 +36,7 @@ namespace ReaperSetup
 {
     public static class Program
     {
-        public const string Version = "1.0.0-rc1";
+        public const string Version = "1.0.0-rc2";
 
         [STAThread]
         public static int Main(string[] args)
@@ -401,6 +401,9 @@ namespace ReaperSetup
                     }
                     else
                     {
+                        // Record the verified value so the second manifest save keeps the
+                        // true pre-state (rc2: was left "(absent)" -> stale fallback restore).
+                        res.EnableHooksBefore = old;
                         log.Line("[ini] EnableHooks=2 verified (NGX-only) - already correct, left as is");
                     }
                 }
@@ -588,7 +591,11 @@ namespace ReaperSetup
                 {
                     int eq = line.IndexOf('=');
                     if (eq <= 0) continue;
-                    m.Kv[line.Substring(0, eq).Trim()] = line.Substring(eq + 1);
+                    string k = line.Substring(0, eq).Trim();
+                    // The 'format=' line is the file header; Save re-emits it, so it must
+                    // not also live in Kv (rc2: was duplicated after any Load->Save cycle).
+                    if (k.Equals("format", StringComparison.OrdinalIgnoreCase)) continue;
+                    m.Kv[k] = line.Substring(eq + 1);
                 }
                 return m;
             }

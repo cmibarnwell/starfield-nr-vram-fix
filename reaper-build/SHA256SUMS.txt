@@ -1,7 +1,7 @@
-starfield-nr-vram-fix v1.0.0-rc1 - SHA-256 sums (2026-12-14)
+starfield-nr-vram-fix v1.0.0-rc2 - SHA-256 sums (2026-12-14)
 
 f4a3457dab21befca4cd2a91da9dc2f256dde674ffd7ee6f5aa26b71ed421541  renodx-dlss5.addon64            (3,294,208 bytes - pinned reaper build; MIT RenoDX source; REBUILD.md)
-2e4d74c9bd5c255efe57fec84d77b2aa3796f8a5a6e31c9e9580ae4dac08eada  StarfieldNR-Reaper-Setup.exe    (3,308,544 bytes - one-click GUI installer, v1.0.0-rc1)
+89314cd1b3f35e785479f797741ba80358bb86a7ec0f3d3506c22da244d1e46d  StarfieldNR-Reaper-Setup.exe    (3,308,544 bytes - one-click GUI installer, v1.0.0-rc2)
 
 Verify on Windows:  certutil -hashfile <file> SHA256
 Verify on Linux:    sha256sum <file>

@@ -1,6 +1,6 @@
 ================================================================
  Starfield DLSS-5 "Reaper" fix — INSTALL.txt
- One page. No commands. v1.0.0-rc1 — 2026-12-14
+ One page. No commands. v1.0.0-rc2 — 2026-12-14
 ================================================================
 
 WHAT THIS FIXES

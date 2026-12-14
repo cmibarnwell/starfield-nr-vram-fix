@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.3.1 — 2026-12-14 (v1.0.0-rc2: manifest pre-state fix + dup-header fix; full re-proof; DRAFT staged)
+
+- **Manifest pre-state recording fixed** (defect caught by the 12-14 rc1 proof
+  run): `FixIni`'s "EnableHooks already =2, left as is" branch never assigned
+  `res.EnableHooksBefore`, so Install()'s second manifest save overwrote the
+  true pre-state with the default `(absent)` whenever the user's ini was
+  already correct. Main Restore was unaffected (byte-copy from the sha-verified
+  ini backup), but the ini-backup-missing fallback (`UnfixIni`) acts on that
+  field — with the stale `(absent)` it would have REMOVED an EnableHooks line
+  that was originally 2. The branch now records the value it verified.
+- **Duplicate manifest header fixed** (cosmetic): `Manifest.Load` parsed the
+  `format=starfield-nr-reaper-rollback v1` header line as an ordinary key and
+  `Save` re-emitted it, so any Load→Save cycle (Restore, install-failure path)
+  left the manifest with the header twice. `Load` now skips the `format` key.
+- **Version string → 1.0.0-rc2** (template header + `Program.Version`; manifest
+  `setupVersion` field and the GUI title follow). INSTALL.txt version line
+  bumped with it. build.cmd's self-test expectation corrected (the suite has
+  17 checks, not 18 — off-by-one in the echo text since 0.3.0).
+- **Full re-proof on desktopGG (2026-12-14, fresh mock rigs):** built-in
+  self-test PASS on both shapes — seat-shape foreign-version (EnableHooks=1,
+  no reap key, foreign add-on) and reaper-live idempotence (pinned sha + ini
+  already correct) — install/restore byte-identity across all scenarios.
+  Harness manifest cycles confirm `enableHooksBefore=2` on the already-correct
+  rig (rc1 logged `(absent)`), `setupVersion=1.0.0-rc2`, exactly one `format`
+  header after install AND after restore, and pre-state surviving the
+  Load→Save round-trip. Fallback proofs (ini backup deleted → `UnfixIni`):
+  EnableHooks KEPT at 2 when originally 2 (rc1 would have removed it),
+  returned to 1 when originally 1. New exe sha256 89314cd1…46d1e46d
+  (≠ rc1's 2e4d74c9…8eada); pinned add-on sha unchanged (f4a3457d…21541).
+- **Release v1.0.0-rc2 staged as DRAFT** (exe + add-on + SHA256SUMS.txt +
+  INSTALL.txt). NOT published — the publish gate stays with the repo owner.
+  Published v1.0.0-rc1 assets untouched.
+
 ## 0.3.0 — 2026-12-14 (one-click installer + staged release v1.0.0-rc1)
 
 - **StarfieldNR-Reaper-Setup.exe built** — single-file WinForms GUI (Framework
@@ -15,7 +48,8 @@
   Warn-but-allow version check against the tested lineage (0.2026.926.210 /
   8.5.0-rc10*); same-second backup collisions get unique suffixes.
 - **Verified on barn2080** (fleet Windows box WITHOUT the game — genuine
-  not-found path): headless self-test **18/18 PASS** (install/restore
+  not-found path): headless self-test **17/17 PASS** (count corrected in 0.3.1;
+  install/restore
   byte-identity across pre-existing / already-installed / fresh-add-on
   scenarios) + full GUI E2E via remote desktop: not-found state, Browse
   dialog, INSTALL -> warning -> verdict, RESTORE -> what-changed verdict;

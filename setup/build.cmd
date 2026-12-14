@@ -13,4 +13,4 @@ python build_payload.py ..\renodx-dlss5.addon64 || exit /b 1
 
 echo.
 echo Built: StarfieldNR-Reaper-Setup.exe + ReaperSelfTest.exe
-echo Verify before shipping: ReaperSelfTest.exe --selftest  (expect "RESULT: PASS (all 18 checks)")
+echo Verify before shipping: ReaperSelfTest.exe --selftest  (expect "RESULT: PASS (all checks)")
