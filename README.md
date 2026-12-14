@@ -1,5 +1,7 @@
 # Starfield DLSS-5 "Reaper" — one-click fix for the neural-rendering VRAM leak
 
+**STATUS: v1.0.0-rc1 — installer in Releases; seat-tested results + honest firing-attribution caveat inside**
+
 **TL;DR**
 
 - **What this is:** a fix for the memory leak that makes Starfield stutter and crash within minutes when you use the community **DLSS 5 Neural Rendering** stack through **ReShade**. Every time you open and close a menu, hidden frame resources pile up until the card drowns. The Reaper releases them.
