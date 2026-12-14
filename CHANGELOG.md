@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.3.0 — 2026-12-14 (one-click installer + staged release v1.0.0-rc1)
+
+- **StarfieldNR-Reaper-Setup.exe built** — single-file WinForms GUI (Framework
+  csc, C# 5, no runtime deps beyond .NET Framework 4.x), compiled on
+  desktopGG. Auto-detects Starfield (Steam registry + libraryfolders.vdf +
+  appmanifest 1716740 — no hardcoded paths) with Browse fallback; refuses to
+  run while Starfield.exe is up; INSTALL = backup + rollback manifest ->
+  pinned reaper add-on (embedded gzip+base64 payload, runtime sha256 gate) ->
+  `ReapStaleFeaturesSeconds=30` + `EnableHooks=2` (readback-verified;
+  BOM/newline/untouched-line-preserving ini edits); RESTORE ORIGINAL =
+  byte-copy from backups with sha verification + what-changed summary;
+  everything logged to `reaper-setup.log` beside the game files.
+  Warn-but-allow version check against the tested lineage (0.2026.926.210 /
+  8.5.0-rc10*); same-second backup collisions get unique suffixes.
+- **Verified on barn2080** (fleet Windows box WITHOUT the game — genuine
+  not-found path): headless self-test **18/18 PASS** (install/restore
+  byte-identity across pre-existing / already-installed / fresh-add-on
+  scenarios) + full GUI E2E via remote desktop: not-found state, Browse
+  dialog, INSTALL -> warning -> verdict, RESTORE -> what-changed verdict;
+  on-disk state verified at every step (addon sha F4A3457D…21541 installed /
+  restored byte-identical; ini keys present / removed; manifest + backups +
+  log correct). blackflag untouched (Admiral's seat — no window tonight).
+- **Repo additions:** `reaper-build/` (the pinned add-on AS A RELEASE FILE —
+  3,294,208 B, sha256 f4a3457d…21541 — + SHA256SUMS.txt); `setup/`
+  (installer source: template.cs + build_payload.py + build.cmd —
+  round-trip-verified: template regenerates the exact tested source);
+  `INSTALL.txt` (one page, CLI-free); README restructured — one-click path
+  promoted to the top, all PowerShell demoted to an "Advanced" subsection,
+  Phase 3 status corrected to seat-trial PASS, upstream PR/issue links
+  (RenoDX-DLSS5-Generic#1, DLSS-AiO-Swapper#23).
+- **Release v1.0.0-rc1 staged as DRAFT** (exe + add-on + SHA256SUMS.txt +
+  INSTALL.txt). NOT published — the publish gate stays with the repo owner.
+
 ## 0.2.1 — 2026-12-13 (Phase 3 seat trial: PASS on behavior)
 
 - REAPER ADD-ON DROPPED on the seat (one file, .bak pattern, readback-verified

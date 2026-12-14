@@ -1,0 +1,61 @@
+================================================================
+ Starfield DLSS-5 "Reaper" fix — INSTALL.txt
+ One page. No commands. v1.0.0-rc1 — 2026-12-14
+================================================================
+
+WHAT THIS FIXES
+Starfield + the community DLSS 5 Neural Rendering (NR) stack can leak video
+memory every time you open and close a menu, until the game stutters badly
+and crashes. Measured on an RTX 4090: +15.5 GB of dedicated VRAM in ~30
+minutes, frame rate collapsing 162 -> 11 fps, then a crash. The Reaper
+add-on release the resources the game forgot to release. With it: menu
+memory flat across 10 menu/game tests, zero crashes, NR engaged.
+
+WHO NEEDS IT
+RTX 20/30/40-series cards running Starfield with ReShade + the DLSS5 add-on
+(the unofficial neural-rendering route, e.g. installed via the DLSS-AiO
+Swapper). 50-series cards on the official path are not affected.
+
+BEFORE YOU START
+- Close Starfield completely (the installer refuses to run while it is up).
+- You should already have the NR stack installed (ReShade + the DLSS5
+  add-on). This tool patches an existing install; it does not install
+  ReShade or the NR runtime itself. If you do not have the stack yet, see
+  README.md — the DLSS-AiO Swapper route is described there.
+
+INSTALL (3 clicks)
+1. Download StarfieldNR-Reaper-Setup.exe from the Releases section.
+2. Double-click it. It finds Starfield by itself (Steam scan, no typed
+   paths); if it does not, click Browse... and pick your Starfield folder
+   — the one containing Starfield.exe.
+3. Click INSTALL THE FIX. If a warning screen appears (for example your
+   add-on version is outside the tested list), read it and click Yes only
+   if you accept. When it says
+   "Done — launch Starfield, press Home, NR should be engaged",
+   you are finished. Launch the game.
+
+UNDO (1 click)
+Open the same tool and click RESTORE ORIGINAL. It puts your original
+add-on and ReShade.ini back from the backups it made, verifies every file
+byte-for-byte, and tells you exactly what changed.
+
+WHAT IT TOUCHES — AND NOTHING ELSE
+- renodx-dlss5.addon64   (backed up to *.bak-reaper-<timestamp> first)
+- ReShade.ini            (backed up to *.bak-reaper-<timestamp> first)
+- reaper-rollback.txt    (the undo map, written before any change)
+- reaper-setup.log       (what happened, every run)
+Backups are kept beside the game files after an undo — delete them
+yourself whenever you like.
+
+AFTER ANY SWAPPER REINSTALL
+Clicking Install in the DLSS-AiO Swapper again re-copies the stock add-on
+and resets the hooks setting — the leak walks back in. Re-run this tool
+(one click) after any swapper reinstall.
+
+CHECKSUMS (verify your download)
+f4a3457dab21befca4cd2a91da9dc2f256dde674ffd7ee6f5aa26b71ed421541  renodx-dlss5.addon64
+2e4d74c9bd5c255efe57fec84d77b2aa3796f8a5a6e31c9e9580ae4dac08eada  StarfieldNR-Reaper-Setup.exe
+(see SHA256SUMS.txt in the release; on Windows: certutil -hashfile <file> SHA256)
+
+More detail, full evidence, and the manual/advanced route: README.md.
+================================================================

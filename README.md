@@ -107,19 +107,26 @@ ceiling — see `evidence/baseline-2026-12-13.md` §"Named limits".
 
 ### One-click (recommended)
 
-```powershell
-# From an elevated or normal PowerShell, game CLOSED:
-.\fix\apply-enablehooks2.ps1 -GameDir "E:\SteamLibrary\steamapps\common\Starfield"
-```
+1. Download **`StarfieldNR-Reaper-Setup.exe`** from the **Releases** section.
+2. Run it (game closed). It finds Starfield on its own — Steam registry +
+   library scan, no hardcoded paths — or click **Browse...** and point it at
+   your Starfield folder (the one containing `Starfield.exe`).
+3. Click **INSTALL THE FIX**. It refuses to run while Starfield.exe is up,
+   backs up `renodx-dlss5.addon64` and `ReShade.ini` (`.bak-reaper-<timestamp>`)
+   and writes a rollback manifest **before** touching anything, then installs
+   the pinned reaper add-on (sha256-gated), sets `ReapStaleFeaturesSeconds=30`
+   and verifies `EnableHooks=2`, reading every value back. If anything looks
+   unexpected (e.g. an add-on version outside the tested lineage), a warning
+   screen explains it and **you** decide whether to continue.
+4. When it says **"Done — launch Starfield, press Home, NR should be engaged"**,
+   you're finished. Launch the game.
 
-The script: refuses to run while Starfield.exe is up → backs up `ReShade.ini`
-to `ReShade.ini.bak-starfield-nrleak` → sets `[RenoDX.DLSS5] EnableHooks=2`
-(NGX-only) → reads the value back and prints verification. Rollback:
-`.\fix\apply-enablehooks2.ps1 -GameDir ... -Revert`.
+**Undo:** the same window's **RESTORE ORIGINAL** button puts your original
+add-on and `ReShade.ini` back from the backups, sha256-verified, and shows you
+exactly what changed. Every run is logged to `reaper-setup.log` beside the game
+files. Nothing else in the game install is touched, ever. No command lines.
 
-Manual equivalent: with the game closed, edit `ReShade.ini` in the game folder,
-section `[RenoDX.DLSS5]`, set `EnableHooks=2`. Leave everything else alone
-(NR master toggle, `NeuralUplift`, HDR preset are preference — see trade-offs).
+One-page guide: **`INSTALL.txt`** (repo root + every release).
 
 ### Beware: the swapper clobbers this on every Install
 
@@ -129,9 +136,27 @@ diagnosis was **15:55:50 — the exact minute of the swapper's restore+reinstall
 `EnableHooks=2 (user-set)` as recently as 12-08 (`dlss5-feed.log`). The swapper
 writes its template `[RenoDX.DLSS5]` section on Install, resetting the mode to
 its default (`1`). **After any DLSS-AiO-Swapper "Install" for Starfield, re-run
-`fix\apply-enablehooks2.ps1`** (it is idempotent — no-ops when already `2`).
+`StarfieldNR-Reaper-Setup.exe`** (one click; idempotent — no-ops when already
+fixed).
 
-### Measurement (prove it on your machine)
+### Advanced — command line and manual route
+
+Everything below is optional; the one-click installer above already does the
+add-on half of this automatically. These routes exist for people who want to
+do it by hand or measure their own machine.
+
+Manual equivalent of the ini edit: with the game closed, edit `ReShade.ini` in
+the game folder, section `[RenoDX.DLSS5]`, set `EnableHooks=2`. Leave everything
+else alone (NR master toggle, `NeuralUplift`, HDR preset are preference — see
+trade-offs).
+
+```powershell
+# Or the script route (game CLOSED):
+.\fix\apply-enablehooks2.ps1 -GameDir "E:\SteamLibrary\steamapps\common\Starfield"
+# Rollback: .\fix\apply-enablehooks2.ps1 -GameDir ... -Revert
+```
+
+#### Measurement (prove it on your machine)
 
 ```powershell
 # Terminal 1, before launching the game:
@@ -147,7 +172,7 @@ its default (`1`). **After any DLSS-AiO-Swapper "Install" for Starfield, re-run
 warning, no fps collapse on menu exit. Baseline to beat: +15.5 GB / 28 min with
 over-budget warning (see `evidence/`).
 
-### If the ratchet survives `EnableHooks=2` (escalation ladder)
+#### If the ratchet survives `EnableHooks=2` (escalation ladder)
 
 1. **A/B the add-on:** rename `renodx-dlss5.addon64` → `.disabled` (game closed),
    re-run the probe. Flat → the hook stack's DLSS lifecycle is the leak; ratchet
@@ -164,7 +189,7 @@ over-budget warning (see `evidence/`).
    to switch NR **off before quitting** the game (community workaround for the
    exit-freeze class, NODIX #107).
 
-## Phase 3 — the reaper patch (built, seat test pending)
+## Phase 3 — the reaper patch (built; seat trial PASS 2026-12-13)
 
 The named mechanism: `renodx-dlss5.addon64+0x14AB0` (the CreateFeature detour)
 hides 5 frame resources from the game's accounting per DLSS re-arm — the game
@@ -189,12 +214,17 @@ closed from the add-on side:
 - **Build:** `REBUILD.md` — exact toolchain + commands, verified
   `BUILD_RC=0` (renodx-dlss5.addon64, 3,294,208 bytes, sha256
   `f4a3457dab21befca4cd2a91da9dc2f256dde674ffd7ee6f5aa26b71ed421541`).
-- **Upstream:** `UPSTREAM-PR.md` — draft PR for the source home (not
-  submitted; license note stays the maintainer's call).
+- **Upstream:** submitted 2026-12-14 — PR
+  [Yukikaze20170315/RenoDX-DLSS5-Generic#1](https://github.com/Yukikaze20170315/RenoDX-DLSS5-Generic/pull/1)
+  (the MIT source home of this add-on's lineage); `UPSTREAM-PR.md` keeps the
+  full draft + submission record. A courtesy hooks-clobber issue also went to
+  the swapper: [DLSS-AiO-Swapper#23](https://github.com/machiavelli31/DLSS-AiO-Swapper/issues/23).
 - **PASS bar (seat, Admiral's window):** menu VRAM floor flat ±300 MiB over
-  10 toggles, zero AVs, `reaped_declines=0`. Deploy via the existing
-  `.bak` pattern (`fix/ab-addon-toggle.ps1` proves the swap/revert path);
-  nothing else in the game install is touched.
+  10 toggles, zero AVs, `reaped_declines=0` — **met 2026-12-13**
+  (`evidence/fix-proof-session-2026-12-13.md`). Deployment is now the
+  one-click installer above (`.bak` pattern + rollback manifest automated;
+  `fix/ab-addon-toggle.ps1` remains for manual A/B work); nothing else in the
+  game install is touched.
 
 ## Repo layout
 
@@ -204,9 +234,14 @@ fix/           apply-enablehooks2.ps1 (backup + set + verify + revert), README
                ab-addon-toggle.ps1 (A/B arm: disable/re-enable the add-on)
 evidence/      baseline-2026-12-13.md (scrubbed ratchet data, crash classes,
                correlation tables, named limits)
+reaper-build/  the pinned reaper add-on (renodx-dlss5.addon64) + SHA256SUMS.txt
+               — the exact binary the one-click installer embeds
+setup/         one-click installer source: StarfieldNR-Reaper-Setup.template.cs
+               + build_payload.py + build.cmd (rebuild recipe)
 REBUILD.md     toolchain + build commands for the reaper patch
-UPSTREAM-PR.md draft upstream PR (not submitted)
+UPSTREAM-PR.md upstream PR draft + submission record (PR #1, 2026-12-14)
 CHANGELOG.md
+INSTALL.txt    one-page, CLI-free install guide (also ships with releases)
 ```
 
 ## License
