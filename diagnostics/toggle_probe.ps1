@@ -8,7 +8,7 @@
 
 .DESCRIPTION
   Run BEFORE launching the game, in its own PowerShell window:
-    .\toggle_probe.ps1 -GameDir "E:\SteamLibrary\steamapps\common\Starfield"
+    .\toggle_probe.ps1 -GameDir "<Starfield install dir>"
   Then play your normal routine (~10 menu<->game toggles) and press ENTER at
   every menu open/close (optional; NGX creates are auto-marked too).
   Ctrl+C (or close the window) to stop: writes probe-<timestamp>.csv next to

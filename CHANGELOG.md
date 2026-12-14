@@ -134,3 +134,9 @@
   been seen once — a probe launched before a relaunch waits for the game instead
   of dying 90 s in (caught live: first A/B probe launch died this way while the
   seat was between sessions). Fixed on the box + repo, parse-verified.
+
+
+## Correction (2026-12-14)
+Earlier entries described the DLSS5 add-on as "closed-source" - imprecise. It is normally DISTRIBUTED as
+prebuilt binaries, but its source (RenoDX, github.com/clshortfuse/renodx) is MIT-licensed; the reaper patch
+is built from that MIT source. Attribution + license text accompany the build recipe (REBUILD.md).

@@ -31,7 +31,7 @@ All of these at once (the failure needs the whole stack):
 | Display | 7680×2160 (32:9), HDR on, Ultra quality preset | High baseline VRAM load; smaller displays have more headroom but the same ratchet direction |
 | Swapper | DLSS AiO Swapper by Machiavelli 3.0.18, **native/DXGI route** | The swapper's ReShade-route install |
 | ReShade | 6.8.0.2155 (loaded from the game-folder `dxgi.dll` proxy) | |
-| NR add-on | `renodx-dlss5.addon64` v8.5.0-rc10 (file version 0.2026.926.210) | Closed-source; release-candidate build |
+| NR add-on | `renodx-dlss5.addon64` v8.5.0-rc10 (file version 0.2026.926.210) | Community PREBUILT binary; underlying project (RenoDX, github.com/clshortfuse/renodx) is MIT open source - the reaper builds from that source |
 | HDR add-on | `renodx-starfield.addon64` v0.2026.1112.413 | RenoDX tone-map/HDR |
 | NR runtime | `nvngx_dlssnr.dll` 310.8.SF.0 (SHA-256 `6EB209E7…B3927`, matches the swapper's `payload\legacy-nr\` copy) | |
 | Streamline | `sl.*.dll` (8/4/2026 build) — the game's own DLSS path | |
@@ -83,9 +83,9 @@ deactivates/re-activates DLSS is the ratchet's engine).
 
 **Honest framing:** the leak is *not* proven to be the neural model's own
 allocations (they never ran in the baseline). It is the **DLSS feature
-re-arm lifecycle with the closed-source hook stack attached** — each menu cycle
+re-arm lifecycle with the hook stack attached (community-prebuilt binaries; source is MIT RenoDX)** — each menu cycle
 re-creates DLSS and leaves frame resources claimed. The add-on and NR runtime
-are closed-source blobs; we can configure, guard, and measure them, but we
+ship as prebuilt binaries in community installs (their source, RenoDX, is MIT-licensed); we configure, guard, and measure them, and we
 cannot patch their internals. If the ratchet survives every stack-side fix, the
 residual is the game's own menu/DLSS leak and the mitigation set below is the
 ceiling — see `evidence/baseline-2026-12-13.md` §"Named limits".
