@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.1.2 — 2026-12-13 (round two: diff-curve + A/B arm staged)
+
+- Diff-curve analysis of the 0.1.1 session (2 s-resolution CSVs): growth is
+  CYCLE-driven, not time-driven — a 12-minute menu-idle plateau (17:08-17:20)
+  is dead flat at 10,044 MiB, while floor steps of +0.8-3 GB land on
+  menu->field re-entries (DLSS re-arms); menu-state floors step up per cycle
+  (10,044 -> 13,084 -> 13,878 -> 15,291 -> 17,215 -> 17,878 MiB). Menu-entry
+  releases return 1.5-3.5 GB per cycle but never to the previous floor.
+  Per-cycle GB attribution is confounded by area-density changes between
+  segments; the exact NGX-create marker join awaits the FreezeFix log
+  (write-locked during play, readable at game exit).
+- Contamination audit: NO foreign-GPU-client windows in either probe file
+  (whole-GPU minus Starfield delta stays at the 3.0-3.3 GB baseline; no WAW
+  footprint in the measurement windows). The pass/fail metric is the
+  Starfield per-process series, immune to foreign processes by construction.
+- Added fix/ab-addon-toggle.ps1: the A/B arm toggle (disable/enable
+  renodx-dlss5 add-on) with backup + game-up guard + revert. Parse-checked on
+  the target box (0 errors); guard live-tested (refuses with game up, exit 2);
+  revert path live-tested (exit 0).
+- Session-2 replication in flight (fresh process 17:59:58, NR ENGAGED; probe
+  windows 2+3); verdict to be banked in evidence/ when the session ends.
+
 ## 0.1.1 — 2026-12-13 (verification session)
 
 - VERDICT on the EnableHooks=2 fix: PARTIAL. Instrumented 67-min session (NR ENGAGED
