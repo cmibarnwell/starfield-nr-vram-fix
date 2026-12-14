@@ -1,4 +1,16 @@
-# starfield-nr-vram-fix
+# Starfield DLSS-5 "Reaper" — one-click fix for the neural-rendering VRAM leak
+
+**TL;DR**
+
+- **What this is:** a fix for the memory leak that makes Starfield stutter and crash within minutes when you use the community **DLSS 5 Neural Rendering** stack through **ReShade**. Every time you open and close a menu, hidden frame resources pile up until the card drowns. The Reaper releases them.
+- **Who it helps:** anyone on an **RTX 20/30/40-series** card running Starfield + ReShade + the DLSS5 add-on (the unofficial neural-rendering route). 50-series users on the official path don't hit this.
+- **Measured result:** leak baseline **+15.5 GB in 30 min** with a crash spiral → with the fix: **flat across 10 menu↔game tests** (worst single step +16 MB), zero crashes, neural rendering engaged.
+- **How to use it:** download **`StarfieldNR-Reaper-Setup.exe`** from the **Releases** section, click **Install**, launch Starfield. The **Restore Original** button puts everything back. No command lines, ever. (Manual steps + full evidence below for the curious.)
+- **Dependencies — all clean and open:** [RenoDX](https://github.com/clshortfuse/renodx) (MIT — the add-on's source we patch) and [ReShade](https://github.com/crosire/reshade) (MIT — the host it loads in). Starfield itself and NVIDIA's DLSS runtimes live only on the player's machine; **this repo contains no proprietary binaries.**
+
+---
+
+**The long version — diagnosis, evidence, and manual install follows.**
 
 **Diagnose + fix: Starfield VRAM ratchet on menu↔game transitions with the DLSS 5
 Neural Rendering (NR) stack installed (DLSS-AiO-Swapper / ReShade route).**
