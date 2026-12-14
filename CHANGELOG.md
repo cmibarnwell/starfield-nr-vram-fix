@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.2.0 — 2026-12-13 (Phase 3: reaper patch built)
+
+- STALE-FEATURE REAPER patched onto the open-source add-on: opt-in
+  `ReapStaleFeaturesSeconds` (default 0) force-releases DLSS/DLSSD features the
+  game creates and never releases, closing the create-vs-release accounting gap
+  from the add-on side. Safety valves: lock-free evaluate decline, release-skip
+  (no double-free), newest-handle exclusion, caps + per-reap logging +
+  `reaped=/reaped_declines=/reaped_skip=` telemetry.
+- Branches on this repo: `fix/stale-feature-reaper` (generic-fork v8.5dev
+  base, commits 0b2847d + 65abbd3) and `reaper/unified-base` (unified-20261011
+  generic tree — the buildable base matching the seat's add-on lineage,
+  orphan snapshot 2caa058).
+- BUILT + VERIFIED: renodx-dlss5.addon64, 3,294,208 bytes, sha256
+  f4a3457dab21befca4cd2a91da9dc2f256dde674ffd7ee6f5aa26b71ed421541, MSVC
+  BUILD_RC=0 (desktopGG, 2026-12-13). Two compile defects caught and fixed by
+  the real compiler (atomic_bool cap flag, const_cast at forced release).
+- REBUILD.md: exact toolchain + commands (VS2022 + renodx externals + single
+  cl invocation), gotchas banked. UPSTREAM-PR.md: draft PR for the source home
+  (not submitted; license stays the maintainer's call).
+- Seat test pending the Admiral's window — PASS bar: menu floor flat ±300 MiB
+  over 10 toggles, zero AVs, reaped_declines=0. Deploy via the .bak pattern.
+
 ## 0.1.3 — 2026-12-13 (replication + mechanism found + A/B armed)
 
 - Session-2 replication (92.6 min): full ratchet reproduced under EnableHooks=2

@@ -10,8 +10,11 @@ exceeds budget Windows spills to shared GPU memory, the frame rate collapses
 (measured: 162 fps → 11 fps), and the game dies (texture-creation failure or an
 access violation in the hook stack).
 
-> **Status: baseline captured 2026-12-13. Fix candidate = `EnableHooks=2` (see
-> `fix/`). Post-fix verification session pending.**
+> **Status: mechanism proven 2026-12-13 (create-vs-release gap in the hook
+> stack's DLSS lifecycle). Fix candidate built: stale-feature reaper patch on
+> the open-source add-on (branches `fix/stale-feature-reaper` /
+> `reaper/unified-base`, see `REBUILD.md`). Seat verification pending the
+> Admiral's window.**
 
 ---
 
@@ -146,13 +149,48 @@ over-budget warning (see `evidence/`).
    to switch NR **off before quitting** the game (community workaround for the
    exit-freeze class, NODIX #107).
 
+## Phase 3 — the reaper patch (built, seat test pending)
+
+The named mechanism: `renodx-dlss5.addon64+0x14AB0` (the CreateFeature detour)
+hides 5 frame resources from the game's accounting per DLSS re-arm — the game
+creates a feature, never releases it, and the feature's resources stay alive
+inside NGX (evidence: `evidence/replication-2026-12-13.md`, create=8
+release=4 over_live=0 in 12 minutes).
+
+The add-on source is open (RenoDX / RenoDX-DLSS5-Generic), so the gap is
+closed from the add-on side:
+
+- **Patch:** opt-in stale-feature reaper — `[RenoDX.DLSS5]
+  ReapStaleFeaturesSeconds=N` (default 0 = off). On each feature create,
+  recorded DLSS/DLSSD handles older than N seconds that are not the newest
+  are force-released through the real export they were created through.
+  Safety valves: lock-free evaluate decline on reaped handles (no
+  use-after-free), release-skip on late game releases (no double-free),
+  newest-handle exclusion, 8/sweep + 32/session caps, per-reap logging,
+  `reaped=/reaped_declines=/reaped_skip=` telemetry.
+- **Branches:** `fix/stale-feature-reaper` (generic-fork v8.5dev base) and
+  `reaper/unified-base` (unified-20261011 generic tree — the buildable one;
+  its v8.5.0-rc10-unified2l version string matches the seat's add-on lineage).
+- **Build:** `REBUILD.md` — exact toolchain + commands, verified
+  `BUILD_RC=0` (renodx-dlss5.addon64, 3,294,208 bytes, sha256
+  `f4a3457dab21befca4cd2a91da9dc2f256dde674ffd7ee6f5aa26b71ed421541`).
+- **Upstream:** `UPSTREAM-PR.md` — draft PR for the source home (not
+  submitted; license note stays the maintainer's call).
+- **PASS bar (seat, Admiral's window):** menu VRAM floor flat ±300 MiB over
+  10 toggles, zero AVs, `reaped_declines=0`. Deploy via the existing
+  `.bak` pattern (`fix/ab-addon-toggle.ps1` proves the swap/revert path);
+  nothing else in the game install is touched.
+
 ## Repo layout
 
 ```
 diagnostics/   toggle_probe.ps1 (VRAM + event sampler), protocol README
 fix/           apply-enablehooks2.ps1 (backup + set + verify + revert), README
+               ab-addon-toggle.ps1 (A/B arm: disable/re-enable the add-on)
 evidence/      baseline-2026-12-13.md (scrubbed ratchet data, crash classes,
                correlation tables, named limits)
+REBUILD.md     toolchain + build commands for the reaper patch
+UPSTREAM-PR.md draft upstream PR (not submitted)
 CHANGELOG.md
 ```
 
