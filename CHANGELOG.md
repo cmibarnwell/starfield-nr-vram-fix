@@ -82,3 +82,9 @@
   named limits.
 - Post-fix verification session: **pending** (needs the affected machine's
   owner to perform the toggle routine).
+## 0.1.4 — 2026-12-13
+
+- probe_stream.ps1: game-gone auto-stop clock now starts only AFTER the game has
+  been seen once — a probe launched before a relaunch waits for the game instead
+  of dying 90 s in (caught live: first A/B probe launch died this way while the
+  seat was between sessions). Fixed on the box + repo, parse-verified.

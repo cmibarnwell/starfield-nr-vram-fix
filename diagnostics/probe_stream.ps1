@@ -46,6 +46,7 @@ function Read-NewLines([string]$path) {
 $ngxCount = 0; $nrState = '?'; $fps = '?'
 $deadline = (Get-Date).AddSeconds($DurationSec)
 $goneCount = 0; $goneLimit = [math]::Ceiling(90 / [Math]::Max(1, $IntervalSec))
+$seenGame = $false
 $n = 0
 Write-Output ("PROBE-START csv=" + $CsvPath + " deadline=" + $deadline.ToString('HH:mm:ss'))
 try {
@@ -95,8 +96,9 @@ try {
     $n++
     $sw.WriteLine((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + "," + $ded + "," + $sh + "," + $used + "," + $util + "," + $commit + "," + $fps + "," + $nrState + "," + $ngxCount)
     if ($n % 15 -eq 0) { Write-Output ("SAMP " + (Get-Date -Format 'HH:mm:ss') + " n=" + $n + " ded=" + $ded + " sh=" + $sh + " gpu=" + $used + " commit=" + $commit + " fps=" + $fps + " nr=" + $nrState + " ngx=" + $ngxCount) }
-    # game-gone auto-stop (only after the game was seen at least once, else a slow launch would kill it)
-    if ($p) { $goneCount = 0 } elseif ($n -gt 3) { $goneCount++ }
+    # game-gone auto-stop (only AFTER the game was seen at least once, so a
+    # probe launched before the next relaunch waits instead of dying)
+    if ($p) { $seenGame = $true; $goneCount = 0 } elseif ($seenGame) { $goneCount++ }
     if ($goneCount -ge $goneLimit) { Write-Output "PROBE-STOP reason=game-gone-90s"; break }
   }
   if ((Get-Date) -ge $deadline) { Write-Output "PROBE-STOP reason=duration-end" }
