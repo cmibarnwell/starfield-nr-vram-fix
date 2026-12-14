@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.3 — 2026-12-13 (replication + mechanism found + A/B armed)
+
+- Session-2 replication (92.6 min): full ratchet reproduced under EnableHooks=2
+  (1,711 -> 20,062 MiB, spiral 19:31, clean user exit, zero AV — 3rd consecutive
+  AV-free session). Per-cycle table + endgame in evidence/replication-2026-12-13.md.
+- MECHANISM FOUND (session-3 FreezeFix capture): NGX CreateFeature is detoured
+  inside renodx-dlss5.addon64+0x14AB0; every re-arm hides 5 frame resources from
+  the game's create/release accounting -> per-cycle orphaned residue. Add-on's
+  own counters agree: create 11->15 vs release 4->7; own_mib reclaims to 0 on
+  idle (leak is the hidden resources, not the NR worksets). Also caught: launch
+  double-load and a FreezeFix-flagged ExposureTexture anomaly (4 reads, expected 1).
+- A/B arm armed 19:50 (add-on renamed .disabled + .bak-starfield-nrleak backup,
+  ab-addon-toggle.ps1); result pending in next evidence file.
+- Protocol fix banked: FreezeFix log ROTATES at each launch — read it at every
+  game exit before the next relaunch (sessions 1+2 markers were lost to rotation).
+
 ## 0.1.2 — 2026-12-13 (round two: diff-curve + A/B arm staged)
 
 - Diff-curve analysis of the 0.1.1 session (2 s-resolution CSVs): growth is
