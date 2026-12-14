@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.1 — 2026-12-13 (verification session)
+
+- VERDICT on the EnableHooks=2 fix: PARTIAL. Instrumented 67-min session (NR ENGAGED
+  throughout): AV crash class eliminated (baseline ~3.7 min AV -> zero AV/dumps in 67
+  min), time-to-collapse roughly doubled (~28 -> ~67 min), but the per-toggle VRAM
+  ratchet SURVIVES — floor 6,130 -> 20,315 MiB, over-budget spill 611 -> 3,794 MiB,
+  fps collapse 162 -> 22.85 at the 17:58 death spiral, session ended in user restart.
+  Full curves + method notes: evidence/verify-session-2026-12-13.md.
+- Added diagnostics/probe_stream.ps1: headless 2 s streaming sampler for remote
+  deploys (append-flushed CSV survives disconnects; per-process VRAM summed across
+  dual-LUID counter instances pid_<id>_luid_..._phys_N; auto-stop on game-exit or
+  duration cap). Used for all verification data above.
+- toggle_probe.ps1: added -DurationSec headless auto-stop mode (same rationale).
+- Next arm queued: A/B with the ReShade add-on disabled to separate closed-source hook
+  stack residue from the base game's own menu/DLSS leak (RADAR_PRE_LEAK_64 precedent).
+
 ## 0.1.0 — 2026-12-13
 
 - Baseline diagnosis from a live instrumented session (Starfield 1.16.244,

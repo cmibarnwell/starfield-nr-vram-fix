@@ -20,13 +20,17 @@
 .PARAMETER GameDir     Starfield install folder (ReShade.log lives there).
 .PARAMETER IntervalSec Sample interval (default 2).
 .PARAMETER OutDir      Where the CSV goes (default: this script's folder).
-.PARAMETER NoCounters  Skip per-process GPU counters (nvidia-smi only fallback).
+.PARAMETER NoCounters  Skip per-process GPU counters (nvidia-smi only fallback)
+.PARAMETER DurationSec Headless mode: when >0, auto-stop gracefully after N
+  seconds (or once the game has been gone for 90s), writing the CSV + summary
+  without needing a console or Ctrl+C. Use this for remote ssh deploys.
 #>
 [CmdletBinding()]
 param(
   [Parameter(Mandatory=$true)][string]$GameDir,
   [int]$IntervalSec = 2,
   [string]$OutDir = $PSScriptRoot,
+  [int]$DurationSec = 0,
   [switch]$NoCounters
 )
 
@@ -118,6 +122,8 @@ $markers += @{ t=(Get-Date); label='probe-start' }
 $lastNgxCount = 0
 $rows = New-Object System.Collections.Generic.List[object]
 $stop = $false
+$deadline = if ($DurationSec -gt 0) { (Get-Date).AddSeconds($DurationSec) } else { $null }
+$goneCount = 0; $goneLimit = [math]::Ceiling(90 / [Math]::Max(1,$IntervalSec))
 
 try {
   while (-not $stop) {
@@ -164,6 +170,17 @@ try {
       ngx_creates   = $state.ngxCreates
     })
     if ($rows.Count % 15 -eq 0) { Write-Host "." -NoNewline }
+
+    # headless auto-stop conditions
+    if ($deadline -and (Get-Date) -gt $deadline) {
+      $markers += @{ t=(Get-Date); label='duration-end' }; $stop = $true
+    }
+    if ($deadline) {
+      if (-not $pidSf) { $goneCount++ } else { $goneCount = 0 }
+      if ($goneCount -ge $goneLimit) {
+        $markers += @{ t=(Get-Date); label='game-gone-90s' }; $stop = $true
+      }
+    }
   }
 } finally {
   $markers += @{ t=(Get-Date); label='probe-end' }
