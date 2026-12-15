@@ -18,3 +18,9 @@ HOTAS note (unrelated to hang): Absolute Control v1.0.1 logs `[E] AC native devi
 - ⚠ CONFOUNDING VARIABLE disclosed late: the tester was **streaming on Discord at 1440p60 throughout both arms** (NVENC encode + DXGI duplication on the same GPU under the NR/ReShade stack). Both A/B arms comparable to each other, but neither generalizes to non-streaming play. Next experiment grid: NR × stream matrix (4 cells).
 - Posture returned to: FreezeFix ON + reaper ON (safer-by-evidence: with FF on, sessions recovered from freezes instead of hard-crashing).
 - Field recommendation shipped to second tester (5090 build guide): Starfield Freeze Fix (Nexus 18536) added as a core install step.
+
+## FIRST IN-THE-WILD REAPER FIRE — 2026-12-14 19:06:54 (Cell A session)
+- Config: reaper addon (F4A3457D) + EnableHooks=2 + ReapStaleFeaturesSeconds=30 + StarfieldFreezeFix ON; Discord stream OFF; legacy AbsoluteHOTAS.dll REMOVED (replaced by Absolute Control native backend — boot error eliminated).
+- Telemetry: `reaped` counter went 0 -> **1** at t=90s (line 19:06:54:596), held stable through t=641s while the game cycled features (create=22 release=10 by 19:16) — the seat session is SMOOTH, no hangs, presents 950-1780/30s (~32-59fps at 4K NR).
+- Attribution status: **PROVEN** — the reaper fires in live gameplay. Caveat retired.
+- Note: single fire against a busy create pattern suggests most re-arms release legitimately under hooks=2 once the legacy HOTAS injector is out of the process; the menu-exit deadlock class of this evening appears tied to the injector stack rather than the leak path (2x2 grid continues: A now logged clean-so-far).

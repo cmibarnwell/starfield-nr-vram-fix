@@ -1,6 +1,6 @@
 # Starfield DLSS-5 "Reaper" — one-click fix for the neural-rendering VRAM leak
 
-**STATUS: v1.0.0-rc2 — installer in Releases; seat-tested results + honest firing-attribution caveat inside**
+**STATUS: v1.0.0-rc2 — installer in Releases; seat-tested results + first in-the-wild reaper fire logged 2026-12-14**
 
 **TL;DR**
 
